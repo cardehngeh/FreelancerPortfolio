@@ -1,6 +1,4 @@
 const reviewsGrid = document.getElementById('reviews-grid');
-const contactForm = document.querySelector('.contact-form');
-const contactFeedback = document.querySelector('.form-feedback');
 
 const upworkProfileUrl = 'https://upwork.com/freelancers/~01eb27c0fd81270912';
 const upworkReviewsEndpoint = '/api/reviews';
@@ -183,26 +181,14 @@ function setupReviewsCarousel() {
   startAuto();
 }
 
-function showContactFeedback(message) {
-  if (!contactFeedback) return;
-  contactFeedback.textContent = message;
-  contactFeedback.hidden = false;
-}
-
-if (contactForm) {
-  contactForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const formData = new FormData(contactForm);
-    const name = formData.get('name');
-    const email = formData.get('email');
-    const message = formData.get('message');
-    const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0A%0D%0A${message}`;
-    const mailtoUrl = `mailto:hello@charles-k.me?subject=Website%20Inquiry&body=${body}`;
-
-    showContactFeedback('Opening your email client so you can send this message instantly.');
-    window.location.href = mailtoUrl;
+document.querySelectorAll('.faq-question').forEach((button) => {
+  button.addEventListener('click', () => {
+    const item = button.closest('.faq-item');
+    const icon = button.querySelector('.faq-icon');
+    const isOpen = item.classList.toggle('is-open');
+    if (icon) icon.textContent = isOpen ? '−' : '+';
   });
-}
+});
 
 loadReviews();
 

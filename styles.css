@@ -1,16 +1,16 @@
 :root {
-  color-scheme: dark;
-  --bg: #0b0f1a;
-  --surface: #141a29;
-  --surface-2: #1b2336;
-  --text: #eef1f7;
-  --muted: #8d99b8;
+  color-scheme: light;
+  --bg: #f7f8fb;
+  --surface: #ffffff;
+  --surface-2: #f0f2f7;
+  --text: #161b2e;
+  --muted: #5b6478;
   --accent: #ff7a3d;
-  --accent-light: #ffb98a;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.18);
-  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.22);
+  --accent-light: #c2410c;
+  --border: rgba(20, 26, 41, 0.08);
+  --border-strong: rgba(20, 26, 41, 0.16);
+  --shadow-sm: 0 4px 14px rgba(20, 26, 41, 0.06);
+  --shadow-md: 0 12px 28px rgba(20, 26, 41, 0.08);
 }
 
 * {
@@ -44,7 +44,7 @@ img {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(11, 15, 26, 0.85);
+  background: rgba(247, 248, 251, 0.85);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
 }
@@ -78,15 +78,13 @@ img {
   gap: 1.5rem;
 }
 
-.main-nav a,
-.contact-list a {
+.main-nav a {
   color: var(--muted);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
-.main-nav a:hover,
-.contact-list a:hover {
+.main-nav a:hover {
   color: var(--text);
 }
 
@@ -236,8 +234,7 @@ img {
 .hero-text,
 .section-header p,
 .review-note,
-.contact-section p,
-.contact-list strong {
+.contact-section p {
   color: var(--muted);
 }
 
@@ -639,7 +636,6 @@ img {
   width: 20px;
   height: 20px;
   flex-shrink: 0;
-  filter: invert(1);
   opacity: 0.85;
 }
 
@@ -695,22 +691,82 @@ img {
   font-size: 0.8rem;
 }
 
-/* Contact */
-.contact-grid {
-  display: grid;
-  gap: 2rem;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 1fr);
-}
-
-.contact-list {
+/* FAQ */
+.faq-list {
   display: grid;
   gap: 1rem;
-  margin-top: 1.5rem;
 }
 
-.contact-list div {
-  display: grid;
-  gap: 0.25rem;
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.faq-item.is-open {
+  border-color: var(--border-strong);
+}
+
+.faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  text-align: left;
+}
+
+.faq-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  color: var(--accent-light);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.25s ease, opacity 0.2s ease;
+}
+
+.faq-item.is-open .faq-answer {
+  max-height: 300px;
+  opacity: 1;
+}
+
+.faq-answer p {
+  margin: 0;
+  padding: 0 1.5rem 1.25rem;
+  color: var(--muted);
+}
+
+/* Contact */
+.contact-cta {
+  max-width: 38rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact-cta-links {
+  justify-content: center;
 }
 
 .social-links {
@@ -739,7 +795,6 @@ img {
 }
 
 .icon-img {
-  filter: invert(1);
   opacity: 0.75;
   transition: opacity 0.2s ease;
 }
@@ -755,50 +810,6 @@ img {
   transform: translateY(-3px);
 }
 
-.contact-form {
-  display: grid;
-  gap: 1.1rem;
-  padding: 1.75rem;
-  border-radius: 1.25rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-}
-
-.contact-form label {
-  display: grid;
-  gap: 0.6rem;
-  font-size: 0.95rem;
-  font-weight: 500;
-}
-
-.contact-form input,
-.contact-form textarea {
-  width: 100%;
-  border: 1.5px solid var(--border);
-  border-radius: 0.9rem;
-  background: var(--bg);
-  color: var(--text);
-  padding: 0.85rem 1.1rem;
-  font-family: inherit;
-  font-size: 0.95rem;
-  transition: border-color 0.2s ease;
-}
-
-.contact-form input:focus,
-.contact-form textarea:focus {
-  outline: none;
-  border-color: var(--accent);
-}
-
-.contact-form textarea {
-  resize: vertical;
-  min-height: 120px;
-}
-
-.form-feedback {
-  color: var(--accent-light);
-  font-weight: 600;
-}
 
 /* Footer */
 .site-footer {
@@ -864,8 +875,7 @@ img {
 
 /* Responsive */
 @media (max-width: 980px) {
-  .hero-grid,
-  .contact-grid {
+  .hero-grid {
     grid-template-columns: 1fr;
   }
 }
