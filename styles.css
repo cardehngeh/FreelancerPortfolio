@@ -382,6 +382,15 @@ img {
   height: 24px;
 }
 
+.process-number {
+  display: block;
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: rgba(255, 122, 61, 0.25);
+  margin-bottom: 0.4rem;
+  line-height: 1;
+}
+
 .service-card h3,
 .portfolio-copy h3 {
   margin: 0 0 0.5rem;
@@ -565,29 +574,6 @@ img {
   font-size: 0.85rem;
   color: var(--accent-light);
   font-weight: 600;
-}
-
-/* Skills tags */
-.skills-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.7rem;
-}
-
-.skill-tag {
-  padding: 0.6rem 1.1rem;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 0.9rem;
-  font-weight: 500;
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
-
-.skill-tag:hover {
-  border-color: var(--accent);
-  color: var(--accent-light);
 }
 
 /* Reviews carousel */
@@ -960,8 +946,7 @@ img {
     font-size: 2.2rem;
   }
 
-  #work,
-  #skills {
+  #work {
     display: none;
   }
 }
