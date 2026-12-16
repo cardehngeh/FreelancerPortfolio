@@ -557,6 +557,17 @@ img {
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 }
 
+.work-subheading {
+  margin: 0 0 1.25rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.work-case-studies {
+  margin-bottom: 2.75rem;
+}
+
 .portfolio-card {
   overflow: hidden;
   display: flex;
