@@ -196,6 +196,16 @@ img {
   flex-wrap: wrap;
 }
 
+.hero-photo {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--surface);
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+
 .hero-badge {
   text-transform: uppercase;
   font-size: 0.72rem;
