@@ -1,89 +1,5 @@
 const reviewsGrid = document.getElementById('reviews-grid');
 
-const upworkProfileUrl = 'https://upwork.com/freelancers/~01eb27c0fd81270912';
-const upworkReviewsEndpoint = '/api/reviews';
-
-const sampleReviews = [
-  {
-    name: 'Valerie M., Business Development Manager',
-    text: "I secured Charles' services in the development of my consultancy website — web admin and delivery of the scope of work exceeded expectations. Highly recommend his services to any prospective client.",
-    rating: 5,
-  },
-  {
-    name: 'Verified Upwork Client — WordPress.com Technical Support (2,880 hrs)',
-    text: 'Charles demonstrated excellent communication skills and a willingness to go above and beyond. Their positive attitude was evident in every interaction, making the process smoother and more enjoyable.',
-    rating: 5,
-  },
-  {
-    name: 'Verified Upwork Client — On-call Remote IT Support',
-    text: 'Charles did an excellent job. He was professional, quick to respond and very detail-oriented throughout the task. Communication was very timely and he went above and beyond.',
-    rating: 5,
-  },
-  {
-    name: 'Verified Upwork Client — Part-Time Client Success Representative',
-    text: 'Highly recommend Charles! Charles is a great freelancer who is smart and responsive.',
-    rating: 5,
-  },
-  {
-    name: 'Verified Upwork Client — B2B Email Lead Virtual Assistant',
-    text: "It was great working with Charles. I'd recommend him to anyone looking for reliable support.",
-    rating: 5,
-  },
-  {
-    name: 'Verified Upwork Client — WordPress Post Cleanup',
-    text: 'Fluent, technically skilled and amazing to work with. Definitely recommend!',
-    rating: 5,
-  },
-  {
-    name: 'Verified Upwork Client — Part-Time Client Success Representative',
-    text: 'Charles is a good problem solver who speaks great English.',
-    rating: 5,
-  },
-];
-
-function renderCards(reviews) {
-  reviewsGrid.innerHTML = reviews
-    .map((review) => {
-      const displayName = review.name.replace(/^Verified Upwork Client\s*—\s*/, '').trim();
-      return `
-      <article class="review-card">
-        <div class="review-head">
-          <img class="review-upwork-logo" src="upwork-ios-27-outlined-32.png" alt="Upwork" />
-          <h3>${displayName}</h3>
-        </div>
-        <p>${review.text}</p>
-        <div class="review-rating">${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}</div>
-      </article>
-    `;
-    })
-    .join('');
-  setupReviewsCarousel();
-}
-
-async function loadReviews() {
-  try {
-    const response = await fetch(upworkReviewsEndpoint);
-    if (!response.ok) throw new Error('Reviews API not available');
-    const data = await response.json();
-    const reviews = data.reviews || data;
-    renderCards(Array.isArray(reviews) ? reviews.slice(0, 10) : sampleReviews);
-    return;
-  } catch (error) {
-    console.warn('Reviews API unavailable, falling back to static file:', error);
-  }
-
-  try {
-    const response = await fetch('upwork-reviews.json');
-    if (!response.ok) throw new Error('Static reviews file not available');
-    const reviews = await response.json();
-    renderCards(Array.isArray(reviews) ? reviews.slice(0, 10) : sampleReviews);
-    return;
-  } catch (error) {
-    console.warn('Unable to load static reviews file, using built-in sample reviews:', error);
-    renderCards(sampleReviews);
-  }
-}
-
 function setupReviewsCarousel() {
   const track = reviewsGrid;
   const dotsContainer = document.getElementById('reviews-dots');
@@ -190,7 +106,7 @@ document.querySelectorAll('.faq-question').forEach((button) => {
   });
 });
 
-loadReviews();
+setupReviewsCarousel();
 
 const footerYear = document.getElementById('footer-year');
 if (footerYear) footerYear.textContent = new Date().getFullYear();
