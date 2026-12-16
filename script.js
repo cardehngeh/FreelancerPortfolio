@@ -162,6 +162,21 @@ document.addEventListener('click', (event) => {
   }
 });
 
+const stickyCta = document.getElementById('sticky-cta');
+const contactSection = document.getElementById('contact');
+
+if (stickyCta && contactSection && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        stickyCta.classList.toggle('is-hidden', entry.isIntersecting);
+      });
+    },
+    { rootMargin: '0px 0px -20% 0px' }
+  );
+  observer.observe(contactSection);
+}
+
 const contactForm = document.getElementById('contact-form');
 
 if (contactForm) {
