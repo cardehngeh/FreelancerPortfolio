@@ -231,6 +231,7 @@ img {
 }
 
 .hero-copy h1,
+.section-header h1,
 .section-header h2,
 .contact-section h2 {
   margin: 0;
@@ -1041,6 +1042,83 @@ img {
   #work {
     display: none;
   }
+}
+
+/* Dedicated service / case-study pages */
+.page-hero {
+  padding-top: 3rem;
+}
+
+.pricing-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  background: rgba(255, 122, 61, 0.1);
+  color: var(--accent-light);
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: 1px solid rgba(255, 122, 61, 0.28);
+}
+
+.case-study-meta {
+  display: grid;
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.case-study-meta dt {
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.3rem;
+}
+
+.case-study-meta dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+.case-study-quote {
+  margin: 2rem 0 0;
+  padding: 1.75rem;
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  border-radius: 0 1rem 1rem 0;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.case-study-quote cite {
+  display: block;
+  margin-top: 0.75rem;
+  font-style: normal;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.service-card-link {
+  display: inline-flex;
+  margin-top: 0.75rem;
+  color: var(--accent-light);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.service-card-link:hover {
+  text-decoration: underline;
+}
+
+.todo-flag {
+  color: #b91c1c;
+  background: rgba(185, 28, 28, 0.08);
+  border: 1px dashed rgba(185, 28, 28, 0.35);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  font-style: italic;
 }
 
 /* Sticky mobile CTA */
