@@ -1109,6 +1109,57 @@ img {
   color: var(--muted);
 }
 
+.testimonial-section {
+  margin-top: 2.5rem;
+}
+
+.testimonial-section h2 {
+  font-size: 1.3rem;
+  margin-bottom: 0.4rem;
+}
+
+.testimonial-source-note {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.testimonial-grid .review-card {
+  width: auto;
+  flex: none;
+}
+
+.review-source {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+  background: rgba(255, 122, 61, 0.1);
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+@media (max-width: 900px) {
+  .testimonial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .service-card-link {
   display: inline-flex;
   margin-top: 0.75rem;
