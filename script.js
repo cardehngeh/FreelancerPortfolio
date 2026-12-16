@@ -139,3 +139,25 @@ if (navToggle && mainNav) {
     if (event.key === 'Escape') closeMenu();
   });
 }
+
+function track(eventName, params) {
+  if (typeof gtag === 'function') gtag('event', eventName, params || {});
+}
+
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[href]');
+  if (!link) return;
+  const href = link.href;
+
+  if (href.includes('calendly.com')) {
+    track('book_call_click', { link_url: href });
+  } else if (href.startsWith('mailto:')) {
+    track('email_click', { link_url: href });
+  } else if (href.includes('upwork.com')) {
+    track('upwork_click', { link_url: href });
+  } else if (href.includes('linkedin.com')) {
+    track('linkedin_click', { link_url: href });
+  } else if (href.includes('wa.me')) {
+    track('whatsapp_click', { link_url: href });
+  }
+});
