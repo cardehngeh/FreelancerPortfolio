@@ -161,3 +161,43 @@ document.addEventListener('click', (event) => {
     track('whatsapp_click', { link_url: href });
   }
 });
+
+const contactForm = document.getElementById('contact-form');
+
+if (contactForm) {
+  const statusEl = document.getElementById('contact-form-status');
+
+  contactForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    statusEl.classList.remove('success', 'error');
+
+    const endpoint = contactForm.getAttribute('action');
+    if (!endpoint || endpoint.includes('{{')) {
+      statusEl.textContent = 'This form is still being set up — email hello@charles-k.me directly for now.';
+      statusEl.classList.add('error');
+      return;
+    }
+
+    const submitButton = contactForm.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        body: new FormData(contactForm),
+        headers: { Accept: 'application/json' },
+      });
+      if (!response.ok) throw new Error('Submission failed');
+
+      statusEl.textContent = "Thanks! I'll reply within 24 hours.";
+      statusEl.classList.add('success');
+      contactForm.reset();
+      track('generate_lead');
+    } catch (error) {
+      statusEl.textContent = 'Something went wrong — email hello@charles-k.me directly and I\'ll get back to you.';
+      statusEl.classList.add('error');
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
+}
